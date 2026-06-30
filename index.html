@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="DamerBots - Equipe de robótica com cultura de excelência, treinamento de elite e desenvolvimento de campeões." />
+    <meta name="theme-color" content="#00338D" />
+    <title>DamerBots</title>
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DamerBots" />
+    <meta property="og:description" content="DamerBots - Equipe de robótica com cultura de excelência e desenvolvimento de campeões." />
+    <meta name="robots" content="index, follow" />
+    <!-- Security Meta Tags -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght=300;400;500;700&family=Playball&family=Roboto:wght=300;400;500;700;900&family=Roboto+Slab:wght=400;700;900&display=swap" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'bills-blue': '#00338D',
+              'bills-red': '#C60C30',
+              'zt-navy': '#0f172a',
+              'zt-gold': '#C5A059',
+              'zt-cyan': '#6DCFF6',
+              'accent-blue': '#38b6ff',
+              'garland-black': '#111111',
+            },
+            fontFamily: {
+              sans: ['Roboto', 'sans-serif'],
+              display: ['Oswald', 'sans-serif'],
+              script: ['Playball', 'cursive'],
+              slab: ['Roboto Slab', 'serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .hero-gradient {
+        background: linear-gradient(to right, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.6) 50%, rgba(15, 23, 42, 0.3) 100%);
+      }
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      }
+      .clip-diagonal {
+         clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-slideIn {
+        animation: slideIn 1s ease-out;
+      }
+      
+      /* ESTILOS DA TRANSIÇÃO FLUIDA */
+      #ifburgo-welcome-screen {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #ifburgo-welcome-screen.collapse-away {
+        opacity: 0 !important;
+        transform: scale(0.96) translateY(-100vh) !important;
+        pointer-events: none !important;
+      }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "DamerBots",
+      "url": "",
+      "description": "DamerBots - Equipe de robótica com cultura de excelência e desenvolvimento de campeões."
+    }
+    </script>
+    <script src="./content.js"></script>
+    <script defer src="./script.js"></script>
+    <link rel="stylesheet" crossorigin href="./style.css">
+  </head>
+  <body class="bg-neutral-950">
+    
+    <!-- CONTEÚDO DO SITE PRINCIPAL (DAMERBOTS) -->
+    <div id="root"></div>
+
+    <!-- ================= BANNER INICIAL ULTRA FLUIDO E CRIATIVO (IFBURGO) ================= -->
+    <div id="ifburgo-welcome-screen" class="fixed inset-0 w-full h-full bg-[#0b0f19] flex flex-col justify-between overflow-y-auto z-[9999] transition-all cubic-bezier(0.4, 0, 0.2, 1) duration-1000 transform origin-top">
+      
+      <div class="w-full flex flex-col justify-between min-h-screen relative">
+        
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(56,182,255,0.15),transparent_50%)] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(0,51,141,0.2),transparent_60%)] pointer-events-none"></div>
+        <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#38b6ff]/40 to-transparent pointer-events-none"></div>
+
+        <div class="w-full text-center py-4 bg-black/40 border-b border-white/5 backdrop-blur-md shrink-0">
+          <span class="text-[#38b6ff] font-mono text-xs tracking-[0.2em] uppercase font-bold animate-pulse">// EVENTO EXCLUSIVO DAMERBOTS</span>
+        </div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center px-6 py-12 my-auto relative">
+          
+          <div class="lg:col-span-7 space-y-8 text-left relative z-10">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#38b6ff]/10 border border-[#38b6ff]/20 rounded-full text-[#38b6ff] font-mono text-xs uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-[#38b6ff] animate-ping"></span>
+                Temporada 2026
+              </div>
+              <h1 class="text-6xl md:text-8xl font-black tracking-tighter text-white font-display uppercase leading-none select-none">
+                IFBURGO <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#38b6ff] to-[#00338D]">2026</span>
+              </h1>
+              <h3 class="text-xl md:text-2xl font-bold text-neutral-300 font-display tracking-wide uppercase">
+                A Maior Competição de Robótica da Região
+              </h3>
+            </div>
+
+            <p class="text-neutral-400 leading-relaxed text-base md:text-lg max-w-xl font-light">
+              Prepare seus robôs e alinhe sua estratégia. O <span class="text-white font-semibold">IFBURGO</span> reúne as equipes mais determinadas para desafiar a gravidade, a programação e a tração em busca do topo do pódio.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 pt-4">
+              <a href="./ifburgo.html" class="group relative inline-flex items-center justify-center bg-[#38b6ff] text-black font-extrabold font-display tracking-wider uppercase px-8 py-4 rounded-xl overflow-hidden transition-all duration-300 transform hover:-translate-y-1 shadow-[0_0_30px_rgba(56,182,255,0.2)] hover:shadow-[0_0_40px_rgba(56,182,255,0.4)] text-center">
+                <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-white to-transparent opacity-0 group-hover:opacity-20 transition-opacity duration-300"></span>
+                Inscrever Equipe
+              </a>
+              
+              <button onclick="closeIfburgoIntro()" class="group relative inline-flex items-center justify-center border border-white/10 hover:border-[#38b6ff] text-white font-bold font-display tracking-wider uppercase px-8 py-4 rounded-xl transition-all duration-300 bg-white/5 hover:bg-[#38b6ff]/5 text-center cursor-pointer transform hover:-translate-y-1 z-50">
+                Ver o Site Oficial
+              </button>
+            </div>
+          </div>
+          
+          <div class="lg:col-span-5 relative w-full flex justify-center items-center">
+            <div class="absolute -inset-4 bg-gradient-to-tr from-[#00338D] to-[#38b6ff] rounded-3xl blur-2xl opacity-20 animate-pulse"></div>
+            
+            <div class="relative w-full bg-neutral-900 border border-white/10 rounded-2xl overflow-hidden shadow-2xl transition-transform duration-500 hover:scale-[1.02] hover:rotate-1 aspect-[4/3] lg:aspect-auto">
+              <img src="./ifburgo-banner.jpg" alt="IFBURGO Robótica" class="w-full h-full object-cover min-h-[260px] md:min-h-[380px]" onError="this.src='https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1200'">
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-transparent to-transparent opacity-40"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="w-full text-center pb-8 shrink-0">
+          <button onclick="closeIfburgoIntro()" class="text-neutral-500 hover:text-[#38b6ff] transition-colors font-mono text-xs tracking-widest uppercase inline-flex flex-col items-center gap-2 cursor-pointer group z-50">
+            <span class="group-hover:translate-y-0.5 transition-transform duration-300">Ou role para entrar no site</span>
+            <span class="animate-bounce text-base">↓</span>
+          </button>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- SCRIPTS DE CONTROLE DE INTRODUÇÃO POR CLIQUES DE SCROLL -->
+    <script>
+      let isIntroClosed = false;
+      let downScrollCount = 0;
+      let upScrollCount = 0;
+      let lastScrollTime = 0;
+      const cooldown = 300; // Tempo mínimo em milissegundos entre as contagens para evitar disparos falsos
+
+      function closeIfburgoIntro() {
+        const introScreen = document.getElementById('ifburgo-welcome-screen');
+        if (introScreen) {
+          introScreen.classList.add('collapse-away');
+          isIntroClosed = true;
+          downScrollCount = 0;
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function openIfburgoIntro() {
+        const introScreen = document.getElementById('ifburgo-welcome-screen');
+        if (introScreen) {
+          introScreen.classList.remove('collapse-away');
+          isIntroClosed = false;
+          upScrollCount = 0;
+        }
+      }
+
+      // Sistema de Detecção por Mouse / Trackpad
+      window.addEventListener('wheel', function(e) {
+        const now = Date.now();
+        if (now - lastScrollTime < cooldown) return;
+
+        // Caso 1: Banner Aberto -> Quer ir para baixo (Sair)
+        if (!isIntroClosed) {
+          if (e.deltaY > 20) { // Rolando para baixo
+            downScrollCount++;
+            lastScrollTime = now;
+            if (downScrollCount >= 2) {
+              closeIfburgoIntro();
+            }
+          } else if (e.deltaY < -20) {
+            downScrollCount = Math.max(0, downScrollCount - 1); // Reseta se mudar de direção
+          }
+        }
+        
+        // Caso 2: Banner Fechado -> Está no topo absoluto do site e rola para cima (Voltar)
+        else if (isIntroClosed && window.scrollY === 0) {
+          if (e.deltaY < -20) { // Rolando para cima
+            upScrollCount++;
+            lastScrollTime = now;
+            if (upScrollCount >= 2) {
+              openIfburgoIntro();
+            }
+          } else if (e.deltaY > 20) {
+            upScrollCount = Math.max(0, upScrollCount - 1);
+          }
+        }
+      }, { passive: true });
+
+      // Sistema de Detecção por Touch (Celulares / Tablets)
+      let touchStartY = 0;
+      window.addEventListener('touchstart', function(e) {
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchend', function(e) {
+        const now = Date.now();
+        if (now - lastScrollTime < cooldown) return;
+
+        let touchEndY = e.changedTouches[0].clientY;
+        let deltaY = touchStartY - touchEndY; // Positivo = Dedo subiu (rolou para baixo)
+
+        if (!isIntroClosed) {
+          if (deltaY > 40) { // Arrastou para cima (quer descer a página)
+            downScrollCount++;
+            lastScrollTime = now;
+            if (downScrollCount >= 2) {
+              closeIfburgoIntro();
+            }
+          }
+        } else if (isIntroClosed && window.scrollY === 0) {
+          if (deltaY < -40) { // Arrastou para baixo (quer subir a página)
+            upScrollCount++;
+            lastScrollTime = now;
+            if (upScrollCount >= 2) {
+              openIfburgoIntro();
+            }
+          }
+        }
+      }, { passive: true });
+
+      // Script para injetar o link IFBURGO no menu do React automaticamente
+      const injectIfburgoButton = () => {
+        const buttons = Array.from(document.querySelectorAll('button, a'));
+        const apoieBtn = buttons.find(el => el.textContent.trim() === 'Apoie');
+
+        if (apoieBtn && !document.getElementById('nav-ifburgo')) {
+          const ifburgoBtn = document.createElement('a');
+          ifburgoBtn.id = 'nav-ifburgo';
+          ifburgoBtn.href = './ifburgo.html';
+          ifburgoBtn.className = 'text-white hover:text-[#38b6ff] font-display uppercase tracking-wide text-sm font-bold transition-all ml-6 cursor-pointer inline-block';
+          ifburgoBtn.textContent = 'IFBURGO';
+          apoieBtn.parentNode.insertBefore(ifburgoBtn, apoieBtn.nextSibling);
+        }
+      };
+
+      const observer = new MutationObserver(injectIfburgoButton);
+      observer.observe(document.body, { childList: true, subtree: true });
+      window.addEventListener('DOMContentLoaded', injectIfburgoButton);
+    </script>
+  </body>
+</html>

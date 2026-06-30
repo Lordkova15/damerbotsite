@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFBURGO - DamerBots</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght=400;700&family=Roboto:wght=400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'damer-blue': '#00338D',
+                'accent-blue': '#38b6ff',
+                'garland-black': '#111111',
+              },
+              fontFamily: {
+                sans: ['Roboto', 'sans-serif'],
+                display: ['Oswald', 'sans-serif'],
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-neutral-950 text-white font-sans selection:bg-accent-blue selection:text-black min-h-screen flex flex-col justify-between">
+
+    <div>
+        <div class="p-6 max-w-7xl mx-auto">
+            <a href="./index.html" class="inline-flex items-center text-sm font-bold text-accent-blue font-display tracking-wide hover:underline uppercase">
+                &larr; Voltar para o site DamerBots
+            </a>
+        </div>
+
+        <section class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-12 px-6">
+            <div class="space-y-6">
+                <span class="text-accent-blue font-mono tracking-wider text-sm uppercase font-bold">// COMPETIÇÃO OFICIAL</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white font-display uppercase">IFBURGO</h1>
+                <h3 class="text-xl md:text-2xl font-medium text-accent-blue font-display">A Maior Competição de Robótica da Região</h3>
+                <p class="text-neutral-400 leading-relaxed text-base md:text-lg">
+                    O IFBURGO é um evento épico que reúne mentes brilhantes para competir, aprender e compartilhar conhecimento nas mais diversas categorias de robótica. Prepare sua máquina, desafie seus limites com a DamerBots e venha fazer história conosco!
+                </p>
+                
+                <div id="countdown-container" class="bg-neutral-900 border border-neutral-800 rounded-2xl p-4 flex gap-4 text-center max-w-md">
+                    <div class="flex-1">
+                        <div id="days" class="text-2xl md:text-3xl font-bold font-display text-[#38b6ff]">00</div>
+                        <div class="text-xs text-neutral-500 uppercase font-mono">Dias</div>
+                    </div>
+                    <div class="text-xl text-neutral-700 font-bold">:</div>
+                    <div class="flex-1">
+                        <div id="hours" class="text-2xl md:text-3xl font-bold font-display text-white">00</div>
+                        <div class="text-xs text-neutral-500 uppercase font-mono">Horas</div>
+                    </div>
+                    <div class="text-xl text-neutral-700 font-bold">:</div>
+                    <div class="flex-1">
+                        <div id="minutes" class="text-2xl md:text-3xl font-bold font-display text-white">00</div>
+                        <div class="text-xs text-neutral-500 uppercase font-mono">Min</div>
+                    </div>
+                    <div class="text-xl text-neutral-700 font-bold">:</div>
+                    <div class="flex-1">
+                        <div id="seconds" class="text-2xl md:text-3xl font-bold font-display text-white">00</div>
+                        <div class="text-xs text-neutral-500 uppercase font-mono">Seg</div>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <a id="hero-action-btn" href="#inscrever-equipe" class="inline-block bg-accent-blue hover:bg-white hover:text-black text-black font-bold font-display tracking-wide uppercase px-8 py-4 rounded-xl transition-all shadow-lg shadow-blue-500/10">
+                        Inscrever Equipe
+                    </a>
+                </div>
+            </div>
+            <div class="relative bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl">
+                <img src="./ifburgo-banner.jpg" alt="IFBURGO Arena" class="w-full h-auto object-cover" onError="this.src='https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1200'">
+            </div>
+        </section>
+
+        <section id="inscrever-equipe" class="max-w-3xl mx-auto bg-neutral-900/50 border border-neutral-800 rounded-3xl p-8 md:p-12 shadow-xl mb-20 mx-6 relative overflow-hidden">
+            
+            <div id="expired-overlay" class="hidden absolute inset-0 bg-neutral-950/95 flex flex-col justify-center items-center text-center p-8 z-50">
+                <div class="text-red-500 font-display text-5xl mb-4 font-black">INSCRIÇÕES ENCERRADAS</div>
+                <p class="text-neutral-400 max-w-md">O prazo final para a inscrição de equipes terminou no dia 21 de Agosto de 2026. Nos vemos na arena!</p>
+            </div>
+
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-bold font-display uppercase tracking-wide mb-3">Inscrição de Equipes</h2>
+                <p class="text-neutral-400 text-sm">Preencha todos os dados corretamente para garantir a sua vaga na planilha oficial.</p>
+            </div>
+
+            <form id="cadastroForm" class="space-y-6">
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-semibold text-neutral-300">Nome do Robô / Equipe</label>
+                    <input type="text" id="nomeRobo" required placeholder="Ex: DamerBots Alpha" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-blue">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-semibold text-neutral-300">Escola / Instituição</label>
+                    <input type="text" id="escola" required placeholder="Nome da sua escola ou instituto" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-blue">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-semibold text-neutral-300">Capitão da Equipe</label>
+                    <input type="text" id="nomeCapitao" required placeholder="Nome completo do responsável" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-blue">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-semibold text-neutral-300">E-mail (Gmail)</label>
+                    <input type="email" id="emailCapitao" required placeholder="exemplo@gmail.com" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-blue">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-semibold text-neutral-300">Modalidade de Competição</label>
+                    <select id="categoria" class="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-blue cursor-pointer">
+                        <option value="Sumô Pró">Sumô Pró</option>
+                        <option value="Sumô Guiado EV3">Sumô Guiado EV3</option>
+                        <option value="Sumô Autônomo EV3">Sumô Autônomo EV3</option>
+                        <option value="Seguidor de Linha EV3">Seguidor de Linha EV3</option>
+                        <option value="Seguidor de Linha Spike">Seguidor de Linha Spike</option>
+                        <option value="Seguidor de Linha Autônomo">Seguidor de Linha Autônomo</option>
+                        <option value="Seguidor de Linha Programável">Seguidor de Linha Programável</option>
+                    </select>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-accent-blue hover:bg-white text-black font-bold font-display tracking-wide uppercase py-4 rounded-xl transition duration-300 shadow-lg">
+                        Finalizar Inscrição Oficial
+                    </button>
+                </div>
+
+                <div id="statusMessage" class="hidden p-4 rounded-xl text-center font-medium mt-4"></div>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        // CONFIGURAÇÃO DA DATA LIMITE: 21 de Agosto de 2026 às 23:59:59
+        const targetDate = new Date("August 21, 2026 23:59:59").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference <= 0) {
+                document.getElementById("days").textContent = "00";
+                document.getElementById("hours").textContent = "00";
+                document.getElementById("minutes").textContent = "00";
+                document.getElementById("seconds").textContent = "00";
+                
+                document.getElementById("expired-overlay").classList.remove("hidden");
+                const actionBtn = document.getElementById("hero-action-btn");
+                if(actionBtn) {
+                    actionBtn.style.opacity = "0.5";
+                    actionBtn.style.pointerEvents = "none";
+                    actionBtn.textContent = "Prazo Encerrado";
+                }
+                
+                clearInterval(countdownInterval);
+                return;
+            }
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = d < 10 ? "0" + d : d;
+            document.getElementById("hours").textContent = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").textContent = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").textContent = s < 10 ? "0" + s : s;
+        }
+
+        updateCountdown();
+        const countdownInterval = setInterval(updateCountdown, 1000);
+
+        // LINK DE LIGAÇÃO DA SUA PLANILHA (Substitua pela sua URL gerada no Google Apps Script)
+        const URL_PLANILHA = "SUA_URL_DO_APP_DA_WEB_AQUI";
+
+        // Envio do formulário integrado à automação
+        document.getElementById('cadastroForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const statusDiv = document.getElementById('statusMessage');
+            
+            statusDiv.className = "p-4 rounded-xl text-center font-medium mt-4 bg-blue-950/50 text-accent-blue border border-blue-800";
+            statusDiv.textContent = "Enviando inscrição...";
+            statusDiv.classList.remove('hidden');
+
+            const payload = {
+                nomeRobo: document.getElementById('nomeRobo').value,
+                escola: document.getElementById('escola').value,
+                nomeCapitao: document.getElementById('nomeCapitao').value,
+                emailCapitao: document.getElementById('emailCapitao').value,
+                categoria: document.getElementById('categoria').value
+            };
+
+            try {
+                await fetch(URL_PLANILHA, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                statusDiv.className = "p-4 rounded-xl text-center font-medium mt-4 bg-green-950/50 text-green-400 border border-green-800";
+                statusDiv.textContent = "Inscrição efetuada com sucesso! Verifique o seu Gmail.";
+                document.getElementById('cadastroForm').reset();
+
+                // Opcional: Redireciona para o index após 3 segundos
+                setTimeout(() => {
+                    window.location.href = "./index.html";
+                }, 3000);
+
+            } catch (error) {
+                statusDiv.className = "p-4 rounded-xl text-center font-medium mt-4 bg-red-950/50 text-red-400 border border-red-800";
+                statusDiv.textContent = "Erro ao enviar cadastro. Verifique sua conexão.";
+            }
+        });
+    </script>
+</body>
+</html>
